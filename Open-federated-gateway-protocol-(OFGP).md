@@ -37,7 +37,7 @@ Open federated gateway protocol for pegged sidechain
 
 ## 3 技术细节
 ### 3.1 整体架构
-![](https://drive.google.com/open?id=1BQjVFv0ycaTY0Mg609NTcq3GKbK-o7-U)
+![](images/dgateway.png)
 <center>图1 整体流程图</center>
 
 如前面所说，开放联盟网关协议主要负责主链和侧链之间的一些协议通信：既负责主链到侧链的发币（提现），也负责侧链到主链的回兑，并且保证双向锚定过程中的资产安全和汇率合理稳定。它主要由两部分组成：
@@ -171,7 +171,7 @@ Signer需要负责解锁主链代币以侧链发币请求的签署，进而需�
 
 这里的方案是私钥隔离加密存储，私钥生成及签署服务独立运行，通过私钥代理服务层对整理业务流程提供签名数据输出服务，其基本架构如下图所示：
 
-![密钥存储管理方案](https://drive.google.com/open?id=1j1ltQPKes6PQPuZHTJ9Oh2D5tbOTA_SC)
+![密钥存储管理方案](images/keymanagement.png)
 <center>图2 私钥管理</center>
 
 如上图所示，私钥的管理主要分成三大块：密钥存储服务，密钥管理服务，私钥代理服务
@@ -224,7 +224,7 @@ Signer需要负责解锁主链代币以侧链发币请求的签署，进而需�
 
 比如可以通过建立一个BCH-ETH的网关，把BTC映射到ETH上的一种代币：BCH-Gw1-ETH，BCH-Gw1-ETH同时也是一种基于ETH的ERC20token，所以可以让原来在以太坊上开发的DEX的合约加入BCH-Gw1-ETH和ETH的交易对就可以进行BCH-ETH的交易。如果是其他主链的货币也可以通过网关映射后在ETH上完成交易。如果有更高性能的侧链这个交易所也可以在其他侧链上实现。
 
-![](https://drive.google.com/open?id=1osJy6RFMlvi0nhHy_Nwh_JZ_akMCZhvg)
+![](images/exchange.png)
 <center>图4 DEX base on OFGP</center>
 
 ### 4.3 私人央行（Private central bank）
