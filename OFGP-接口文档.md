@@ -1,6 +1,6 @@
 # 网关rpc接口
 本文档介绍网关提供给用户调用的rpc接口
-#通用说明
+# 通用说明
 所有的接口返回都采用json格式，返回字段如下：
 
 | 字段名 | 类型 | 说明 |
@@ -17,10 +17,8 @@
 	data:{},
 }
 ```
-
 # 区块和交易接口
 ## 1.查询当前区块
-
 **接口名**
 
 GET /block/current
@@ -42,7 +40,6 @@ GET /block/current
 | size | int | 区块大小 |
 | created_used | int64 | 距上一个区块的时间 |
 | miner | string | 创建区块的节点 |
-
 示例
 
 ```
@@ -76,7 +73,6 @@ GET /block/current
 }
 ```
 ## 2.根据高度区间查询区块
-
 **接口名**
 
 GET /blocks?start={start}&end={end}
@@ -91,7 +87,6 @@ GET /blocks?start={start}&end={end}
 **返回**
 
 data字段里面是区块信息列表
-
 示例
 
 ```
@@ -127,7 +122,6 @@ data字段里面是区块信息列表
 }
 ```
 ## 3、根据高度查询区块
-
 **接口名**
 
 GET /block/height/{height}
@@ -141,7 +135,6 @@ GET /block/height/{height}
 区块信息。
 
 ## 4、根据blockID查询block
-
 **接口名**
 
 GET /block/blockID/{blockID}
@@ -155,7 +148,6 @@ GET /block/blockID/{blockID}
 区块信息。
 
 ## 5.根据交易id查询交易
-
 **接口名**
 
 GET /transaction/{txid}
@@ -204,6 +196,7 @@ GET /transaction/{txid}
 ```
 
 ## 6.创建区块
+用于测试模式下自己通过接口创建区块，在正常运行模式下此接口无效。
 
 **接口名**
 
@@ -292,6 +285,7 @@ POST /chainreg
     "target_chain: "eth"
 }
 ```
+
 **返回**
 
 无
@@ -328,7 +322,6 @@ GET /chainreg?newchain={newchain}&targetchain={targetchain}
 }
 ```
 
-
 ## 9.合约注册
 用户可以向网关注册自己创建的token合约
 
@@ -355,6 +348,7 @@ POST /tokenreg
 	"recept_token": 1
 }
 ```
+
 **返回**
 
 无
@@ -391,9 +385,81 @@ GET /tokenreg?chain={chain}&contractaddr={addr}
 }
 ```
 
+## 11.获取铸币熔币业务的相关配置
+**接口名**
+
+GET /exconfig
+
+**参数**
+
+无
+
+**返回**
+
+
+| 字段名 | 类型 | 说明 |
+| --- | --- | --- |
+| bch_multiaddr | string | bch多签地址 |
+| btc_multiaddr | string | btc多签地址 |
+| mint_fee_rate | int | 铸币的手续费，百分比单位万 |
+| burn_fee_rate | int | 熔币的手续费，百分比单位万 |
+| min_bch_mint_amount | int | bch铸币的最小金额 |
+| min_btc_mint_amount | int | btc铸币的最小金额 |
+| min_burn_amount | int | 熔币的最小金额 |
+
+示例
+
+```
+{
+"code":200,
+"msg":"ok",
+"data":{
+    "bch_multiaddr": "address",
+    "btc_multiaddr": "address",
+    "mint_fee_rate": 5,
+    "burn_fee_rate": 5,
+    "min_mint_amount": 10000,
+    "min_burn_amount": 10000
+    }
+}
+```
+
+## 12.获取铸币交易的payload
+
+**接口名**
+
+GET /mint_payload?fromchain=xxx&tochain=xxx&app=xxx&addr=xxx
+
+**参数**
+
+| 字段名 | 类型 | 说明 |
+| --- | --- | --- |
+| fromchain | string | 链名，例如bch |
+| tochain | string | 链名，例如eth |
+| app | int | 对应链的合约的tokenid（见合约注册接口） |
+| addr | string | 对应链的账户地址，即充值地址 |
+
+**返回**
+
+| 字段名 | 类型 | 说明 |
+| --- | --- | --- |
+| payload | string | 拼接后的hex字符串，可以decode出字节流 |
+
+示例
+
+```
+{
+"code":200,
+"msg":"ok",
+"data":{
+    "payload": "hex_payload",
+    }
+}
+```
+
+
 # 集群信息接口
 ## 1.获取节点列表
-
 **接口名**
 
 GET /nodes
