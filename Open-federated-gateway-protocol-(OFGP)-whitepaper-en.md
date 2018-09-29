@@ -41,7 +41,7 @@ We build an affiliate gateway through an efficient Pbft-like protocol, which all
 
 ## 3 Technical Details
 ### 3.1 Overall Architecture 
-![](images/dgateway.png)
+![](images/Dgateway_en.png)
 Figure 1. Overall Flow Chart
 As mentioned above, the Open Consortium Gateway Protocol is mainly responsible for protocol communication between the main chain and the sidechain: it is not only responsible for the issuing of token from the main chain to the side chain (withdrawal), and also back from side chain to the main chain. And guarantees the asset security and exchange rate stability during the two-way anchoring (pegging) process. It consists mainly of two parts:
 
