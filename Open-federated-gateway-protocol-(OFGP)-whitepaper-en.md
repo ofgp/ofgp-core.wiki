@@ -8,7 +8,7 @@ We provide a set of common gateway protocol (OFGP - Open Federated Gateway Proto
 ### 1.1	Background
 At the time of writing this article, was the time of the bursting of the ICO bubble. From experiencing the rise of bitcoin and altcoins and the FOMO to the capitulation of all crypto asset in 2018. People began to reflect on the true value of the economics behind the ICO. When the industry calms down from a single whitepaper full of promises and return to the value of the project itself. Everyone is paying more and more attention to the utility value of the project, from issuing tokens->operating the project->profit->the economy behind the process of burning tokens, token economy will all gradually be recognizes as the mainstream mode.
 
-###1.2	Sidechain Technology
+### 1.2	Sidechain Technology
 People often talks about an impossible triangle in the blockchain field, which is Scalability, Decentralization, and Security, out of these three only two can simultaneously exist. 
 While it is true Satoshi’s blockchain cannot compete on the scalability and performance compared with emerging blockchain technology, but its value is the most widely recognized and has withstood the longest security test. Under the road to expanding cryptocurrency functions and improving performance, people began to develop and experiment with new blockchains using sandboxes, altcoins, 2-layer protocols, and soft/hard forks.
 
@@ -25,10 +25,10 @@ We hope to accomplish an asset mortgage certification on the public blockchain u
 
 The system has the following features:
 
-•	It is publicly verifiable that the gateway system is distributed removing the risk of centralization.
-•	It can support the transfer of multiple types of assets to achieve the connection of multiple public chain value systems.
-•	Guarantee the user's control over the assets, transfer of assets to and from the system can be done at any time.
-•	We are an open protocol system that allows organizations or individuals that are trusted by our users to build their own affiliated consortium gateways.
+*	It is publicly verifiable that the gateway system is distributed removing the risk of centralization.
+*	It can support the transfer of multiple types of assets to achieve the connection of multiple public chain value systems.
+*	Guarantee the user's control over the assets, transfer of assets to and from the system can be done at any time.
+*	We are an open protocol system that allows organizations or individuals that are trusted by our users to build their own affiliated consortium gateways.
 
 
 ### 2.2 Alliance Gateway
@@ -46,17 +46,16 @@ Figure 1. Overall Flow Chart
 As mentioned above, the Open Consortium Gateway Protocol is mainly responsible for protocol communication between the main chain and the sidechain: it is not only responsible for the issuing of token from the main chain to the side chain (withdrawal), and also back from side chain to the main chain. And guarantees the asset security and exchange rate stability during the two-way anchoring (pegging) process. It consists mainly of two parts:
 
  
-Signer: Responsible for the back-to-back transaction signature of the sidechain to the main chain, and the consensus agreement of the gateway itself.
+* Signer: Responsible for the back-to-back transaction signature of the sidechain to the main chain, and the consensus agreement of the gateway itself.
 
-Watcher: Responsible for the interaction between the gateway and the chain. The main job is to observe the information on the chain and adapt to different main/sidechains.
+* Watcher: Responsible for the interaction between the gateway and the chain. The main job is to observe the information on the chain and adapt to different main/sidechains.
 
-Key store service: Service that stores a private key and provides a signature operation.
+* Key store service: Service that stores a private key and provides a signature operation.
 
 After the user sends the token to a specific address on the main chain, the watcher notifies the signer of the relevant transaction information by monitoring the main chain transaction, including the tid of the main chain transaction, the address of the specific address, the amount, and the corresponding sidechain address. The signer checks the authenticity of the transaction through the tid to the main chain, and after determining the transaction will not be revoked, saves the information of the transaction on its own consortium chain. And initiates a token request to the side chain.
 
 
 After the user initiates a withdrawal on the side chain, the side chain completes the transaction of burning the token. The watcher of the side chain monitors the transaction of the whole node and sends the relevant information (tid, amount, user's side chain address, user's main chain address, etc.) to the signer. The signer verifies the authenticity of the transaction in the sidechain, and determines that the transaction will not be revoked. The consensus is then reached in the Braft chain. The signer initiates a transaction to the main chain. The input to the transaction is the token that was previously locked. The output of the transaction is generally divided into two parts: one part is sent to the user's address, which represents the return, and the other part continues to be locked. After the transaction is successful, signer saves the relevant information on its own chain.
-
 
 Signer saves the private key through a Key Store Service. We want to build a heterogeneous  key store service, so that the individual nodes in the gateway can still guarantee the security of the funds after being attacked. At 3.6 we will give a reference plan. 
 
