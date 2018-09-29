@@ -180,4 +180,57 @@ First of all, for depositing, the essence is to initiate a transaction on the ma
 
 The withdrawal, from the perspective of the wallet and the deposit process, is equivalent to constructing a transaction: transfer from the user's sidechain address to a specific address or sidechain of the burning of the token transaction (specifically based on the implantation of sidechain. Here, it is also necessary to provide a receiving address for withdrawal to the main chain. When the wallet constructs a transaction, the address information of the relevant main chain is filled according to the data format of the OFGP protocol. In the future, it is to monitor whether the the withdrawal main-chain’s target address token are received. The process here is no different from ordinary transfer.
 
+### 3.6 Key store service
+Signer needs to be responsible for unlocking the main chain token to sign the sidechain request, and it needs to maintain the private key of the main chain multi-sign address and the private key of the side chain multi-sign address. Therefore, the management of the private key is crucial it needs to take into account both security and real-time use. 
+The private key management service has different software/hardware solutions. We expect different gateways to choose the solution that suits their environment, and can implement heterogeneous solutions as much as possible. Below is a software solution, mainly to illustrate the basic technical principle. In addition, gateways can choose to have the HSM/KMS service of the cloud service provider, or it can choose to purchase a dedicated encryption machine hardware.
+The plan here is the private key isolation encryption storage, the private key generation and signing service runs independently, and the signature data output service is provided for finishing business process through the private key proxy service layer. The basic structure is as shown in the following figure:
+ 
+Figure 2 Private Key Management
+As shown in the figure above, the management of private keys is mainly divided into three major blocks: key storage service, key management service, and private key proxy service.
 
+*	The key storage service focuses on the storage of keys, and it ensures the security and reliability of key storage in the following ways.
+	*	Physically, the key storage medium belongs to an independent computer room and is in an independent local area network. The external network is inaccessible, limiting internet intrusion to the greatest extent. It only provides limited data and access to the key management service program. In special cases, the automatic control can directly disconnect the physical connection between the storage network and the outside world to form an offline island.
+	*	Sensitive data such as keys are stored in an encrypted manner (AES256), and each different data uses a different encryption key. Thus, even if the data is accidentally leaked, the original key information will not be revealed.
+	*	Note: The AES256 key used for key encryption is maintained by the Key Management Service, which is isolated from the Key Storage Service.
+	*	Redundant backup and off-site backup prevent data from being lost or unrecoverable due to physical damage, improving storage reliability.
+
+*	Key management service, main purpose is the generation of keys and the use of keys. It does not directly provide external services, but responds externally through corresponding proxy services, which blocks direct contact with the outside world and while satisfying the business’s core needs. It is mainly responsible for the following tasks:
+	*	A multi-sign address and its key are generated according to the instruction, and the key is encrypted and stored in the key storage medium.
+	*	Based on the provided data, it reads the encrypted key, decrypt the real key, sign the data, and output the processed signed data.
+*	The private key proxy service provides external multi-signature address and signature services, and provides the ability to manage risk management, track and record access behaviors, block illegal requests, monitor key management service operations, and provide system degradation processing capabilities, such as:
+	*	Interrupt private key management service
+	*	Cut off the private key storage network
+
+The following is a chronological process to illustrate how the key management block works.
+The process of generating a multi-sign address is as follows:
+
+*	The external service issues a request to the private key proxy service to generate a multi-sig address.
+*	After the private key proxy service detects the requester and the request content are legitimate, the request key management service performs the generation of the multi-sign address.
+*	The key management service generates a corresponding multi-signal address and a corresponding key. Each key is randomly selected with an AES256 encryption key for encryption, and the encrypted data is stored in the key storage service to obtain a storage path or an access index.
+*	The key management service generates a unique identifier for each key, establishes an associated index relationship, and ensures that the AES256 encryption key and the storage access path of the key can be obtained through the unique identifier.
+*	The key management service returns data: a multi-signal address + key identifier list for the private key agent service.
+*	The private key proxy service returns relevant data to the external service requester
+ 
+ 
+The signature process is as follows:
+
+* The external service issues a signature request to the private key proxy service (providing the necessary parameters: the data to be signed and the identifier of the used key).
+* After the private key proxy service detects that the requester and the requested content are legitimate, the key management service is requested to perform the signature.
+*	The key management service obtains the storage access path and decryption key of the key based on the provided identifier.
+*	The key management service obtains the encrypted key from the storage service through the storage access path, decrypts the original key by using the decryption key, performs a signing on the data, and securely removes the loaded key information after completion, and returns the signed key. The data is served to the private key agent.
+*	The private key proxy service returns the relevant data to the external service requester.
+
+## 4 Application scenarios
+### 4.1 Unlicensed Innovation Side Chain
+After the main chain transfers assets to the sidechain through the OFGP gateway, high-speed transactions can be completed on the sidechain (such as a small payment scenario with a second-level confirmation). In addition, an efficient and feature-rich smart contract can be implemented on the sidechain. The privacy of transactions is also enhanced by the utilize of ring signatures and zero-knowledge, so the risk of specific transactions is reduced. Finally, more functionality can be implemented in the smart contract’s sidechain.
+
+Sidechains can experiment with or operate their own systems without the need to issue tokens and any licenses to directly use the main chain's monetary system (and user system), thereby avoiding high baseline start-up costs and policy risks.
+
+### 4.2 Decentralized Exchange
+Different main chain assets can be mapped to the sidechain through OFGP and established an efficient decentralized exchange (DEX) via the high-speed trading performance on the sidechain. However, the traditional DEX can only rely on one main chain to complete the transaction of one coin such as ERC20 tokens (e.g. Ethereum). To support various coins and tokens a centralized exchange is essential, but the security of the data cannot be guaranteed. Moreover, mapping the different tokens to the same side-chain through the consortium gateway can improve the flexibility of the exchange maneuvering various coins and tokens. At the same time, this will require a wallet to provide a more complex protocol.
+
+For example, BCH can be mapped to BCH-GW1-ETH (a token on ETH) by establishing a BCH-ETH gateway. BCH-GW1-ETH as an ETH-based ERC20token, can be used in Ethereum, so the DEX contract developed on the BCH-GW1-ETH and ETH transaction pairs can be used for BCH-ETH transactions. Similarly, the coins of other main chains can accomplish their transaction on ETH. The exchange can also implement other higher performance side chains out there. 
+
+
+## 5 Conclusion
+The OFGP protocol can facilitate the efficient transfer of assets between the main chain and the side chain. Unlike traditional ICO, ICO is essentially a form of giving out equity for financing. But all assets generated through OFGP are based on credit. Through the consortium gateway, a trust between the main chain and the side chain is established, and asset mapping through the gateway can accelerate the flow of assets between different ecosystems. At the same time, we also believe that there can be an innovation on the “no-trust and no-license” model. We hope that the side chain application can quickly carry out unlicensed innovation in the form of registration, and let the consortium gateway ensure the asset security of the main chain.
