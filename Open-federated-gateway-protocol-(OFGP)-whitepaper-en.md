@@ -72,7 +72,7 @@ Typically, a business process locks a certain amount of tokens on the main chain
 4.	The Consortium Gateway reached a consensus to confirm the return transaction. The transaction is then initiated on the main chain, and the corresponding number of tokens are unlocked and sent to the corresponding user address.
 
 #### 3.3.1 Introduction to Braft
-We use an improved algorithm based on RAFT called BFT RAFT (Byzantine Fault Tolerant Raft; or Braft) to achieve consistency in multiple nodes in the gateway and provide fault tolerance, including general network failures (such as node failure) and Byzantine failures. In a network with 3f+1 nodes, the number of failed nodes is k, and the network can still operate correctly.
+We use an improved algorithm based on RAFT called BFT RAFT (Byzantine Fault Tolerant Raft; or Braft) to achieve consistency in multiple nodes in the gateway and provide fault tolerance, including general network failures (such as node failure) and Byzantine failures. In a network with 3f+1 nodes, the number of failed nodes is f, and the network can still operate correctly.
 
 Similar to RAFT, the state of the node has three states: leader, follower, and candidate. The duration of each is divided into terms. Each term starts with an election phase. After the leader is selected, the a request for synchronization phase is performed until the current term has no available leader and the the term ends and a new term begins. Nodes communicate via RPC, as well as (RequestVote and AppendEntries).
 
