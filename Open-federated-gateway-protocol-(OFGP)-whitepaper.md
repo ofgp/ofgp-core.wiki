@@ -62,7 +62,7 @@ signer通过一个Key store service保存私钥，我们希望用尽可能异构
 
 ### 3.3 Braft共识
 #### 3.3.1 Braft简介
-我们通过一个基于RAFT改进的BFT RAFT（Byzantine Fault Tolerant Raft，简称Braft）算法, 来使得网关中多个节点达到一致性，并且提供容错性，包括一般性的网络故障（如节点失效）以及拜占庭故障。在节点数量为3f+1的网络中，失效节点数为k,网络依然能够保持正确运行。
+我们通过一个基于RAFT改进的BFT RAFT（Byzantine Fault Tolerant Raft，简称Braft）算法, 来使得网关中多个节点达到一致性，并且提供容错性，包括一般性的网络故障（如节点失效）以及拜占庭故障。在节点数量为3f+1的网络中，失效节点数小于等于f时,网络依然能够保持正确运行。
 
 与RAFT类似，节点的状态有leader, follower, candidate三种状态， 并且将时间片划分为term，每个term以选举阶段开始，选出leader后进行请求消息同步阶段，直到当前term没有可用leader，term结束进入新的term。节点之间通过RPC进行通信，同样包含（RequestVote和AppendEntries）。
 
