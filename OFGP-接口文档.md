@@ -501,3 +501,151 @@ GET /nodes
 }
 
 ```
+
+# 网关多签地址的token分配方案
+多签地址的资产由网关共同保管，网关需要提供一种方案来分配和管理这部分资产。初步方案是分配明细由线下商定，商定完成之后，通过网关的rpc把分配明细传给网关（add_proposal），再由leader来执行(exec_proposal)。
+
+## 新增一个分配提议
+**接口名**
+
+POST /proposal
+
+**参数**
+
+| 参数名 | 类型 | 说明 |
+| --- | --- | --- |
+| chain | string | 链名 |
+| id | string | 提案的唯一标识，一轮提案所有节点的id必须相同 |
+| data | list | 提议的数据列表，下面字段为列表里面的信息 |
+| address | string | 分配的目标地址（比如BCH地址） |
+| amount | float | 目标地址对应的金额 |
+
+示例：
+
+```
+{
+	"data": [
+		{"address": "bchreg:xxxxxxxxxxxxxxx", "amount": 1.5},
+		{"address": "bchreg:aaaaaaaaaaaaaaa", "amount": 2.3},
+		...
+	],
+	"chain": "bch",
+	"id": "proposal-id",
+}
+```
+
+**返回**
+
+无
+
+## 获取指定id的proposal详情
+**方法名**
+
+GET /proposal/:proposal_id
+
+**参数**
+
+无
+
+**返回**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| create_time | datetime | 提案的创建时间 |
+| status | int | 提案的当前状态，1: 新建，2：执行中，3：执行成功，4：执行失败 |
+| proposal | dict | 详情列表，具体字段如下 |
+| chain | string | 链名 |
+| id | string | proposal id |
+| data | list | 提案的具体内容 |
+| address | string | 分配的地址 |
+| amount | float | 分配的金额 |
+
+示例
+
+```
+{
+    "code": 200,
+    "msg": "ok",
+    "data": {
+        "proposal": {
+            "data": [
+                {
+                    "address": "bchreg:qpk4spglttdjnvc97a85r7vt8xk57dw2sgaaxaudvj",
+                    "amount": 10000000
+                }
+            ],
+            "chain": "bch",
+            "id": "20181022-2"
+        },
+        "create_time": "2018-10-22T16:29:52.485893247+08:00",
+        "status": 3
+    }
+}
+```
+
+## 获取所有proposal
+**方法名**
+
+GET /proposallist
+
+**参数**
+
+无
+
+**返回**
+
+基本同上，data里面是proposal列表，示例如下：
+
+```
+{
+    "code": 200,
+    "msg": "",
+    "data": 
+    [
+        {
+        "proposal": {
+            "data": [
+                {
+                    "address": "bchreg:qpk4spglttdjnvc97a85r7vt8xk57dw2sgaaxaudvj",
+                    "amount": 10000000
+                }
+            ],
+            "chain": "bch",
+            "id": "20181022-2"
+            },
+            "create_time": "2018-10-22T16:29:52.485893247+08:00",
+            "status": 3
+        },
+        {...}
+    ]
+}
+
+```
+
+## 删除指定proposal
+**方法名**
+
+DELETE  /proposal/:proposal_id
+
+**参数**
+
+无
+
+**返回**
+
+无
+
+## 执行指定的proposal
+注意：只有当大多数节点都成功执行了相同的add proposal，此proposal才能被成功执行。
+
+**方法名**
+
+POST /execproposal/:proposal_id
+
+**参数**
+
+无
+
+**返回**
+
+无
