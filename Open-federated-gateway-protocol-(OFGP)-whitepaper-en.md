@@ -42,7 +42,8 @@ We build an affiliate gateway through an efficient Pbft-like protocol, which all
 ## 3 Technical Details
 ### 3.1 Overall Architecture 
 ![](images/Dgateway_en.png)
-Figure 1. Overall Flow Chart
+<centre>Figure 1. Overall Flow Chart</centre>
+
 As mentioned above, the Open Consortium Gateway Protocol is mainly responsible for protocol communication between the main chain and the sidechain: it is not only responsible for the issuing of token from the main chain to the side chain (withdrawal), and also back from side chain to the main chain. And guarantees the asset security and exchange rate stability during the two-way anchoring (pegging) process. It consists mainly of two parts:
 
  
@@ -184,6 +185,7 @@ Signer needs to be responsible for unlocking the main chain token to sign the si
 The private key management service has different software/hardware solutions. We expect different gateways to choose the solution that suits their environment, and can implement heterogeneous solutions as much as possible. Below is a software solution, mainly to illustrate the basic technical principle. In addition, gateways can choose to have the HSM/KMS service of the cloud service provider, or it can choose to purchase a dedicated encryption machine hardware.
 The plan here is the private key isolation encryption storage, the private key generation and signing service runs independently, and the signature data output service is provided for finishing business process through the private key proxy service layer. The basic structure is as shown in the following figure:
  
+![keystore](https://www.processon.com/view/link/5b9f3a69e4b08faf8c57a761)
 Figure 2 Private Key Management
 As shown in the figure above, the management of private keys is mainly divided into three major blocks: key storage service, key management service, and private key proxy service.
 
@@ -231,7 +233,8 @@ Different main chain assets can be mapped to the sidechain through OFGP and esta
 For example, BCH can be mapped to BCH-GW1-ETH (a token on ETH) by establishing a BCH-ETH gateway. BCH-GW1-ETH as an ETH-based ERC20token, can be used in Ethereum, so the DEX contract developed on the BCH-GW1-ETH and ETH transaction pairs can be used for BCH-ETH transactions. Similarly, the coins of other main chains can accomplish their transaction on ETH. The exchange can also implement other higher performance side chains out there. 
 
 ![](images/exchange.png)
-<center>figure 3 DEX base on OFGP</center>
- 
+<center>Figure 3 DEX base on OFGP</center>
+
+
 ## 5 Conclusion
 The OFGP protocol can facilitate the efficient transfer of assets between the main chain and the side chain. Unlike traditional ICO, ICO is essentially a form of giving out equity for financing. But all assets generated through OFGP are based on credit. Through the consortium gateway, a trust between the main chain and the side chain is established, and asset mapping through the gateway can accelerate the flow of assets between different ecosystems. At the same time, we also believe that there can be an innovation on the “no-trust and no-license” model. We hope that the side chain application can quickly carry out unlicensed innovation in the form of registration, and let the consortium gateway ensure the asset security of the main chain.
