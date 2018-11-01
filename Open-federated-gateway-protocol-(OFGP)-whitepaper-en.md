@@ -230,6 +230,8 @@ Different main chain assets can be mapped to the sidechain through OFGP and esta
 
 For example, BCH can be mapped to BCH-GW1-ETH (a token on ETH) by establishing a BCH-ETH gateway. BCH-GW1-ETH as an ETH-based ERC20token, can be used in Ethereum, so the DEX contract developed on the BCH-GW1-ETH and ETH transaction pairs can be used for BCH-ETH transactions. Similarly, the coins of other main chains can accomplish their transaction on ETH. The exchange can also implement other higher performance side chains out there. 
 
-
+![](images/exchange.png)
+<center>figure 3 DEX base on OFGP</center>
+ 
 ## 5 Conclusion
 The OFGP protocol can facilitate the efficient transfer of assets between the main chain and the side chain. Unlike traditional ICO, ICO is essentially a form of giving out equity for financing. But all assets generated through OFGP are based on credit. Through the consortium gateway, a trust between the main chain and the side chain is established, and asset mapping through the gateway can accelerate the flow of assets between different ecosystems. At the same time, we also believe that there can be an innovation on the “no-trust and no-license” model. We hope that the side chain application can quickly carry out unlicensed innovation in the form of registration, and let the consortium gateway ensure the asset security of the main chain.
