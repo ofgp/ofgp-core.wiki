@@ -185,7 +185,7 @@ Signer needs to be responsible for unlocking the main chain token to sign the si
 The private key management service has different software/hardware solutions. We expect different gateways to choose the solution that suits their environment, and can implement heterogeneous solutions as much as possible. Below is a software solution, mainly to illustrate the basic technical principle. In addition, gateways can choose to have the HSM/KMS service of the cloud service provider, or it can choose to purchase a dedicated encryption machine hardware.
 The plan here is the private key isolation encryption storage, the private key generation and signing service runs independently, and the signature data output service is provided for finishing business process through the private key proxy service layer. The basic structure is as shown in the following figure:
  
-![keystore](https://drive.google.com/file/d/1VJMxGaU-CXC4aM-_TydqMtZfQd_yObHp/view?usp=sharing)
+![keystore](images/keymanagement_en.png)
 Figure 2 Private Key Management
 As shown in the figure above, the management of private keys is mainly divided into three major blocks: key storage service, key management service, and private key proxy service.
 
