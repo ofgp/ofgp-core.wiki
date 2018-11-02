@@ -187,6 +187,7 @@ The plan here is the private key isolation encryption storage, the private key g
  
 ![keystore](images/keymanagement_en.png)
 Figure 2 Private Key Management
+
 As shown in the figure above, the management of private keys is mainly divided into three major blocks: key storage service, key management service, and private key proxy service.
 
 *	The key storage service focuses on the storage of keys, and it ensures the security and reliability of key storage in the following ways.
